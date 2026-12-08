@@ -100,15 +100,23 @@
   #tripCard h2 { font-size: 17px; }
   #tripCard .lead { margin-bottom: 8px; }
 
+  .steps { margin: 0 0 14px; padding: 10px 12px 10px 2.2em; background: #fff8ea; border: 1px dashed var(--gold); border-radius: 8px; font-size: 15px; }
+  .steps li { margin: 2px 0; }
+  .row.center { justify-content: center; }
+  .done { text-align: center; }
+  .done h2 { font-size: 20px; margin-top: 4px; }
+  .done-entry { text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 10px 0 4px; }
+  .done-entry .q { font-size: 14px; color: var(--gold); margin: 0 0 4px; }
+  .done-entry .text { white-space: pre-wrap; margin: 0; }
+  .done-moon { position: relative; width: 72px; height: 72px; margin: 4px auto 6px; }
+  .done-moon > svg { width: 72px; height: 72px; display: block; }
+
   /* 月を灯したときの光 */
-  .glow-stage { position: relative; height: 0; overflow: visible; }
   .glow {
-    position: absolute; left: 50%; top: -70px; width: 120px; height: 120px; margin-left: -60px;
+    position: absolute; left: 50%; top: -24px; width: 120px; height: 120px; margin-left: -60px;
     pointer-events: none; display: none;
   }
   .glow.play { display: block; }
-  .btn.main { transition: color .4s; }
-  .btn.main.lighting { color: transparent; }
   .glow .halo {
     position: absolute; inset: 0; border-radius: 50%;
     background: radial-gradient(circle, rgba(241,217,168,.95) 0%, rgba(241,217,168,.45) 35%, rgba(241,217,168,0) 70%);
@@ -185,16 +193,40 @@
       <div id="fullMoonBody"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="writeCard">
+      <ol class="steps" id="steps">
+        <li>下の問いかけを読みます</li>
+        <li>枠の中に、思いつくまま書きます（ひとことでもOK）</li>
+        <li>いちばん下の「月にしるしを灯す」を押します</li>
+      </ol>
       <span class="theme-tag" id="themeTag"></span>
       <p class="question" id="question"></p>
       <div class="row" style="margin-bottom:10px">
         <button class="btn small" type="button" id="otherQ">ほかの問いかけにする</button>
       </div>
-      <textarea id="answer" placeholder="思いつくまま書いてください。ひとことでも大丈夫です。"></textarea>
+      <textarea id="answer" placeholder="ここに書きます。ひとことでも大丈夫です。"></textarea>
       <button class="btn main" type="button" id="saveBtn">月にしるしを灯す</button>
-      <div class="glow-stage"><div class="glow" id="glow" aria-hidden="true"><div class="halo"></div><svg viewBox="0 0 40 40" id="glowMoon"></svg></div></div>
+      <div class="row center" id="cancelRow" style="display:none;margin-top:10px">
+        <button class="btn small" type="button" id="cancelEdit">書きなおさずにもどる</button>
+      </div>
       <p class="msg" id="msg" aria-live="polite"></p>
+    </div>
+
+    <div class="card done" id="doneCard" style="display:none" aria-live="polite">
+      <div class="done-moon">
+        <svg viewBox="0 0 40 40" id="doneMoon" aria-hidden="true"></svg>
+        <div class="glow" id="glow" aria-hidden="true"><div class="halo"></div><svg viewBox="0 0 40 40" id="glowMoon"></svg></div>
+      </div>
+      <h2 id="doneTitle">今日の月が灯りました</h2>
+      <p class="lead" id="doneLead"></p>
+      <div class="done-entry">
+        <p class="q" id="doneQ"></p>
+        <p class="text" id="doneText"></p>
+      </div>
+      <button class="btn main" type="button" id="goCal">月のこよみを見る</button>
+      <div class="row center" style="margin-top:12px">
+        <button class="btn small" type="button" id="editBtn">今日のぶんを書きなおす</button>
+      </div>
     </div>
 
     <p class="note">書いた内容は、このスマホ（このブラウザ）の中だけに残ります。だれにも送られません。</p>
@@ -233,7 +265,8 @@
       <ol>
         <li>「今日」を開くと、今日の問いかけがひとつ出ます。</li>
         <li>思いつくまま書いて、「月にしるしを灯す」を押します。</li>
-        <li>「月のこよみ」で、書いた日の月が金色に灯ります。新月から次の新月まで、ひと月ぶんの月が並んでいます。</li>
+        <li>「今日の月が灯りました」と出たら、今日はおしまいです。書いたことは自動でしまわれます。直したいときは「今日のぶんを書きなおす」を押します。</li>
+        <li>「月のこよみ」で、書いた日の月が金色に灯ります。新月から次の新月まで、ひと月ぶんの月が並んでいます。月をさわると、その日に書いたことが読めます。</li>
         <li>問いかけは、月の形にあわせて変わります。<br>
           新月のころ：はじめたいこと<br>
           満ちていくころ：育てたいこと<br>
@@ -474,7 +507,7 @@
     document.getElementById('themeTag').textContent = THEME_LABEL[todayTheme];
     document.getElementById('question').textContent = todayQs[qIndex];
     document.getElementById('answer').value = e ? e.text : '';
-    document.getElementById('saveBtn').textContent = e ? '書き足して、しまう' : '月にしるしを灯す';
+    showWriteOrDone(e);
 
     // 満月のころは、新月のころの記録を見せる
     var fm = document.getElementById('fullMoonCard');
@@ -497,6 +530,25 @@
     document.getElementById('question').textContent = todayQs[qIndex];
   });
 
+  // 書く画面 と 書いたあとの画面 を切りかえる
+  var editing = false;
+  function showWriteOrDone(e, title) {
+    var done = !!e && !editing;
+    document.getElementById('writeCard').style.display = done ? 'none' : '';
+    document.getElementById('doneCard').style.display = done ? '' : 'none';
+    document.getElementById('steps').style.display = editing ? 'none' : '';
+    document.getElementById('cancelRow').style.display = editing ? '' : 'none';
+    document.getElementById('saveBtn').textContent = editing ? '書きなおしを保存する' : '月にしるしを灯す';
+    document.getElementById('msg').textContent = '';
+    if (!done) return;
+    var n = countInCycle(cycleStart(today), load());
+    document.getElementById('doneMoon').innerHTML = moonSVG(todayAge, true);
+    document.getElementById('doneTitle').textContent = title || '今日の月は、もう灯っています 🌙';
+    document.getElementById('doneLead').textContent = 'このひと月で ' + n + ' 日、月を灯しました。明日はまた、新しい問いかけが届きます。';
+    document.getElementById('doneQ').textContent = e.q;
+    document.getElementById('doneText').textContent = e.text;
+  }
+
   document.getElementById('saveBtn').addEventListener('click', function () {
     var text = document.getElementById('answer').value.trim();
     var msg = document.getElementById('msg');
@@ -504,25 +556,39 @@
     var data = load();
     data[todayKey] = { q: todayQs[qIndex], text: text };
     if (!store(data)) { msg.textContent = '保存できませんでした。ブラウザの設定（プライベートモードなど）をご確認ください。'; return; }
-    var n = countInCycle(cycleStart(today), data);
-    msg.textContent = '月にしるしが灯りました 🌙　このひと月で ' + n + ' 日目です。';
-    document.getElementById('saveBtn').textContent = '書き足して、しまう';
+    var wasEditing = editing;
+    editing = false;
+    showWriteOrDone(data[todayKey], wasEditing ? '書きなおしを保存しました 🌙' : '今日の月が灯りました 🌙');
+    var card = document.getElementById('doneCard');
+    if (card.scrollIntoView) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
     playGlow();
     renderCal(); renderTrip();
     var t = document.querySelector('.day[data-k="' + todayKey + '"]');
     if (t) t.classList.add('just-lit');
   });
 
+  document.getElementById('editBtn').addEventListener('click', function () {
+    editing = true;
+    var e = load()[todayKey];
+    document.getElementById('answer').value = e ? e.text : '';
+    showWriteOrDone(e);
+    document.getElementById('answer').focus();
+  });
+  document.getElementById('cancelEdit').addEventListener('click', function () {
+    editing = false;
+    showWriteOrDone(load()[todayKey]);
+  });
+  document.getElementById('goCal').addEventListener('click', function () {
+    switchTab('cal');
+    window.scrollTo(0, 0);
+  });
+
   function playGlow() {
     var g = document.getElementById('glow');
     document.getElementById('glowMoon').innerHTML = moonSVG(todayAge, true);
-    var btn = document.getElementById('saveBtn');
-    var b = btn.getBoundingClientRect(), s = g.parentNode.getBoundingClientRect();
-    g.style.top = (b.top + b.height / 2 - s.top - 60) + 'px'; // ボタンのまん中で光る
-    btn.classList.add('lighting');
     g.classList.remove('play'); void g.offsetWidth; g.classList.add('play');
     clearTimeout(playGlow.t);
-    playGlow.t = setTimeout(function () { g.classList.remove('play'); btn.classList.remove('lighting'); }, 1900);
+    playGlow.t = setTimeout(function () { g.classList.remove('play'); }, 1900);
   }
 
   // ---------- ダウンロード ----------
