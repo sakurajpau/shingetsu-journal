@@ -100,8 +100,10 @@
   #tripCard h2 { font-size: 17px; }
   #tripCard .lead { margin-bottom: 8px; }
 
-  .steps { margin: 0 0 14px; padding: 10px 12px 10px 2.2em; background: #fff8ea; border: 1px dashed var(--gold); border-radius: 8px; font-size: 15px; }
-  .steps li { margin: 2px 0; }
+  .guide { background: #fff8ea; border: 1px dashed var(--gold); }
+  .guide ol, .guide ul { margin: 6px 0; padding-left: 1.5em; font-size: 15px; }
+  .guide ul { font-size: 14px; color: var(--ink-soft); margin-top: 10px; }
+  .guide li { margin: 3px 0; }
   .row.center { justify-content: center; }
   .done { text-align: center; }
   .done h2 { font-size: 20px; margin-top: 4px; }
@@ -161,7 +163,7 @@
   .empty { text-align: center; color: var(--ink-soft); padding: 8px; font-size: 15px; }
 
   .note { font-size: 14px; color: var(--ink-soft); }
-  .howto ol { padding-left: 1.4em; margin: 8px 0; }
+  .howto ol, .howto ul { padding-left: 1.4em; margin: 8px 0; }
   .howto li { margin-bottom: 6px; }
   footer { text-align: center; font-size: 12px; color: var(--ink-soft); padding: 24px 16px 40px; }
 </style>
@@ -185,6 +187,21 @@
 
   <!-- 今日 -->
   <section class="panel active" id="panel-today">
+    <div class="card guide">
+      <h2>🌙 1月31日までの54日間の「月の旅」</h2>
+      <p class="lead">12月9日（新月）から1月31日までの54日間、毎日ちがう問いかけが届きます。</p>
+      <ol>
+        <li>このページを開くと、今日の問いかけがひとつ出ます</li>
+        <li>思いつくまま書きます（ひとことでも大丈夫）</li>
+        <li>「月にしるしを灯す」を押すと、今日の月が金色に灯ります</li>
+      </ol>
+      <ul>
+        <li>書けるのは1日にひとつです。直したいときは「今日のぶんを書きなおす」を押します。</li>
+        <li>「月のこよみ」を開くと、書いた日の月が金色に並びます。月をさわると、その日に書いたことが読めます。</li>
+        <li>書いたことは、書いたパソコンやスマホの中だけに残ります。パソコンとスマホの記録はつながらないので、毎日同じほうで書いてください。</li>
+      </ul>
+    </div>
+
     <div class="card" id="tripCard"></div>
 
     <div class="card" id="fullMoonCard" style="display:none">
@@ -194,11 +211,6 @@
     </div>
 
     <div class="card" id="writeCard">
-      <ol class="steps" id="steps">
-        <li>下の問いかけを読みます</li>
-        <li>枠の中に、思いつくまま書きます（ひとことでもOK）</li>
-        <li>いちばん下の「月にしるしを灯す」を押します</li>
-      </ol>
       <span class="theme-tag" id="themeTag"></span>
       <p class="question" id="question"></p>
       <div class="row" style="margin-bottom:10px">
@@ -262,20 +274,24 @@
   <section class="panel howto" id="panel-howto">
     <div class="card">
       <h2>使い方</h2>
+      <p><b>🌙 1月31日までの54日間の「月の旅」</b><br>12月9日（新月）から1月31日までの54日間、毎日ちがう問いかけが届きます。</p>
       <ol>
         <li>「今日」を開くと、今日の問いかけがひとつ出ます。</li>
-        <li>思いつくまま書いて、「月にしるしを灯す」を押します。</li>
-        <li>「今日の月が灯りました」と出たら、今日はおしまいです。書いたことは自動でしまわれます。直したいときは「今日のぶんを書きなおす」を押します。</li>
-        <li>「月のこよみ」で、書いた日の月が金色に灯ります。新月から次の新月まで、ひと月ぶんの月が並んでいます。月をさわると、その日に書いたことが読めます。</li>
+        <li>思いつくまま書きます（ひとことでも大丈夫）。</li>
+        <li>「月にしるしを灯す」を押すと、今日の月が金色に灯ります。</li>
+      </ol>
+      <ul>
+        <li>書けるのは1日にひとつです。直したいときは「今日のぶんを書きなおす」を押します。</li>
+        <li>「月のこよみ」を開くと、書いた日の月が金色に並びます。月をさわると、その日に書いたことが読めます。</li>
+        <li>書いたことは、書いたパソコンやスマホの中だけに残ります。パソコンとスマホの記録はつながらないので、毎日同じほうで書いてください。</li>
         <li>問いかけは、月の形にあわせて変わります。<br>
           新月のころ：はじめたいこと<br>
           満ちていくころ：育てたいこと<br>
           満月のころ：ありがとう・ふりかえり<br>
           欠けていくころ：手放したいこと</li>
         <li>満月のころには、新月に書いたことを読み返せます。</li>
-        <li>12月9日（新月）〜1月31日は「月の旅」の54日間。毎日ちがう問いかけが届きます。</li>
         <li>書いたものは「月のこよみ」のいちばん下から、ファイルにしてダウンロードできます。</li>
-      </ol>
+      </ul>
       <p>毎日でなくても大丈夫。思い出したときに、ひとことでも。正解も失敗もありません。</p>
     </div>
     <div class="card">
@@ -538,7 +554,6 @@
     var done = !!e && !editing;
     document.getElementById('writeCard').style.display = done ? 'none' : '';
     document.getElementById('doneCard').style.display = done ? '' : 'none';
-    document.getElementById('steps').style.display = editing ? 'none' : '';
     document.getElementById('cancelRow').style.display = editing ? '' : 'none';
     document.getElementById('saveBtn').textContent = editing ? '書きなおしを保存する' : '月にしるしを灯す';
     document.getElementById('msg').textContent = '';
