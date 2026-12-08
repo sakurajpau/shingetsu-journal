@@ -95,6 +95,11 @@
   .btn.danger { border-color: var(--danger); color: var(--danger); }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
+  .bar { height: 6px; background: #e6dac2; border-radius: 3px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--gold); }
+  #tripCard h2 { font-size: 17px; }
+  #tripCard .lead { margin-bottom: 8px; }
+
   .msg { text-align: center; color: var(--gold); min-height: 1.9em; margin: 10px 0 0; font-size: 15px; }
 
   /* こよみ */
@@ -149,6 +154,8 @@
 
   <!-- 今日 -->
   <section class="panel active" id="panel-today">
+    <div class="card" id="tripCard"></div>
+
     <div class="card" id="fullMoonCard" style="display:none">
       <h2>🌕 今日は満月のころ</h2>
       <p class="lead">新月のころに書いたことを、読み返してみましょう。</p>
@@ -203,6 +210,7 @@
           満月のころ：ありがとう・ふりかえり<br>
           欠けていくころ：手放したいこと</li>
         <li>満月のころには、新月に書いたことを読み返せます。</li>
+        <li>12月9日（新月）〜1月31日は「月の旅」の54日間。毎日ちがう問いかけが届きます。</li>
       </ol>
       <p>毎日でなくても大丈夫。思い出したときに、ひとことでも。正解も失敗もありません。</p>
     </div>
@@ -291,8 +299,11 @@
       '本当は、どうしたいですか？',
       '小さくていいので、明日からできることは？',
       'いま、心がいちばん向かっている方向は？',
-      'この1か月のテーマを、ひとことで言うと？',
-      '新しく出会いたいもの・こと・人は？'
+      'このひと月のテーマを、ひとことで言うと？',
+      '新しく出会いたいもの・こと・人は？',
+      '新しい年に、連れていきたい気持ちは？',
+      'まっさらなノートに、最初に書きたいことばは？',
+      'いまの自分に、いちばん必要なものは何ですか？'
     ],
     grow: [
       '今日、自分をほめてあげたいことは？',
@@ -306,14 +317,33 @@
       'どんなときの自分が、いちばん自分らしいですか？',
       '今日、ちょっとだけ勇気を出せたことは？',
       '未来の自分から、今の自分へひとこともらうとしたら？',
-      '今日の体は、どんな声を出していますか？'
+      '今日の体は、どんな声を出していますか？',
+      '今日、目にとまったきれいなものは？',
+      '子どものころ好きだったことは何ですか？',
+      '最近、だれかにもらったうれしい言葉は？',
+      'もっと時間をかけたいことは何ですか？',
+      '今日食べたもので、おいしかったものは？',
+      '行ってみたい場所と、そこでしたいことは？',
+      '「ありがとう」と言われてうれしかった場面は？',
+      '自分の好きなところを3つ書くとしたら？',
+      'いまの暮らしで、気に入っているところは？',
+      '今日、深呼吸したくなったのはいつでしたか？',
+      '来年、ためしてみたいことは？',
+      '心がほっとする場所や時間は？',
+      '今日の空や天気は、どんなふうでしたか？',
+      'いま夢中になっていることは？',
+      'あこがれの人の、どんなところが好きですか？',
+      '明日の自分に、ひとつだけお願いするとしたら？'
     ],
     full: [
       'このひと月で「ありがとう」と言いたいことは？',
       '新月のころの自分に、どんな言葉をかけたいですか？',
       '満ちてきたな、と感じることは何ですか？',
       '今日、だれかに感謝したいことは？',
-      'このひと月で、できるようになったことは？'
+      'このひと月で、できるようになったことは？',
+      'いま、心がいっぱいに満たされるのはどんなとき？',
+      'この1年をふりかえって、自分にかけたいことばは？',
+      'ここまで続けてこられた自分に、ひとこと。'
     ],
     release: [
       'もう頑張らなくていいことは、何でしょう？',
@@ -326,10 +356,37 @@
       '最近「疲れたな」と感じたのは、どんなとき？',
       '片づけたい気持ちや、もやもやは？',
       '手放したら、どんな気持ちになりそうですか？',
-      '本当は気にしなくていいのに、気にしていることは？'
+      '本当は気にしなくていいのに、気にしていることは？',
+      '今年のうちに、置いていきたいものは？',
+      'つい比べてしまう相手はいますか？比べるのをやめたら？',
+      '「ちゃんとしなきゃ」と思うのは、どんなとき？',
+      '断りたかったのに、引き受けてしまったことは？',
+      'スマホや画面から離れたら、何をしたいですか？',
+      'もう使っていないのに、取ってあるものは？',
+      '心配していることを、紙の上に出してみると？',
+      '「いい人」でいようとして、無理したことは？',
+      '今日、ゆっくりできなかった理由は？',
+      'あのとき言えなかったことを、ここに書くとしたら？',
+      '少しだけ、ゆるめてみたい決まりごとは？',
+      '気にしすぎていた人の目は、だれの目ですか？',
+      '完ぺきでなくていいことは何ですか？',
+      'ため息が出るのは、どんなときですか？',
+      '今日はもうおしまい、と言えたら何をやめますか？'
     ]
   };
   function dayHash(k) { var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return h; }
+
+  // ---------- 月の旅（2026/12/9 新月 〜 2027/1/31） ----------
+  var TRIP_START = new Date(2026, 11, 9), TRIP_END = new Date(2027, 0, 31);
+  var TRIP_DAYS = Math.round((TRIP_END - TRIP_START) / 864e5) + 1; // 54日
+  function inTrip(d) { return d >= TRIP_START && d <= TRIP_END; }
+  // 旅のあいだは、同じ問いかけが2回出ないように順番にくばる
+  function questionIndex(d, th) {
+    if (!inTrip(d)) return dayHash(key(d)) % Q[th].length;
+    var n = 0;
+    for (var x = TRIP_START; x < d; x = addDays(x, 1)) if (theme(ageOfDay(x)) === th) n++;
+    return n % Q[th].length;
+  }
 
   // ---------- 保存 ----------
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
@@ -337,11 +394,39 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   // ---------- 今日 ----------
-  var today = dayOnly(Date.now());
+  var testDate = /[?&]date=(\d{4}-\d{2}-\d{2})/.exec(location.search); // 動作確認用
+  var today = testDate ? fromKey(testDate[1]) : dayOnly(Date.now());
   var todayKey = key(today);
   var todayAge = ageOfDay(today);
   var todayTheme = theme(todayAge);
-  var qIndex = dayHash(todayKey) % Q[todayTheme].length;
+  var qIndex = questionIndex(today, todayTheme);
+  var todayQs = Q[todayTheme];
+  if (key(today) === key(TRIP_END)) { todayQs = ['54日の月の旅をふりかえって、いまの自分にひとこと。'].concat(Q[todayTheme]); qIndex = 0; }
+  if (testDate) window.__tripQuestions = function () {
+    var out = [];
+    for (var x = TRIP_START; x <= TRIP_END; x = addDays(x, 1)) { var th = theme(ageOfDay(x)); out.push(key(x) + ' ' + th + ' ' + Q[th][questionIndex(x, th)]); }
+    return out;
+  };
+
+  function renderTrip() {
+    var data = load();
+    var lit = 0;
+    for (var x = TRIP_START; x <= TRIP_END; x = addDays(x, 1)) if (data[key(x)]) lit++;
+    var html;
+    if (today < TRIP_START) {
+      html = '<h2>🌙 月の旅は、12月9日の新月から</h2><p class="lead">12月9日（水）〜1月31日（日）の54日間、毎日ちがう問いかけが届きます。</p>';
+    } else if (today < TRIP_END) {
+      var nth = Math.round((today - TRIP_START) / 864e5) + 1;
+      html = '<h2>🌙 月の旅　' + nth + '日目 ／ ' + TRIP_DAYS + '日</h2>' +
+        '<p class="lead">12月9日〜1月31日。灯した月：<b style="color:var(--gold)">' + lit + '</b> 日</p>' +
+        '<div class="bar"><span style="width:' + Math.round(nth / TRIP_DAYS * 100) + '%"></span></div>';
+    } else if (key(today) === key(TRIP_END)) {
+      html = '<h2>🌙 月の旅、さいごの日です</h2><p class="lead">54日のうち <b style="color:var(--gold)">' + lit + '</b> 日、月を灯しました。今日の問いかけで、旅をしめくくりましょう。</p>';
+    } else {
+      html = '<h2>🌙 月の旅、おつかれさまでした</h2><p class="lead">12月9日〜1月31日の54日のうち <b style="color:var(--gold)">' + lit + '</b> 日、月を灯しました。これからも、思い出したときに書いてみてください。</p>';
+    }
+    document.getElementById('tripCard').innerHTML = html;
+  }
 
   function renderHeader() {
     var now = Date.now();
@@ -354,9 +439,9 @@
   function renderToday() {
     var data = load();
     var e = data[todayKey];
-    if (e && e.q && Q[todayTheme].indexOf(e.q) >= 0) qIndex = Q[todayTheme].indexOf(e.q);
+    if (e && e.q && todayQs.indexOf(e.q) >= 0) qIndex = todayQs.indexOf(e.q);
     document.getElementById('themeTag').textContent = THEME_LABEL[todayTheme];
-    document.getElementById('question').textContent = Q[todayTheme][qIndex];
+    document.getElementById('question').textContent = todayQs[qIndex];
     document.getElementById('answer').value = e ? e.text : '';
     document.getElementById('saveBtn').textContent = e ? '書き足して、しまう' : '月にしるしを灯す';
 
@@ -377,8 +462,8 @@
   }
 
   document.getElementById('otherQ').addEventListener('click', function () {
-    qIndex = (qIndex + 1) % Q[todayTheme].length;
-    document.getElementById('question').textContent = Q[todayTheme][qIndex];
+    qIndex = (qIndex + 1) % todayQs.length;
+    document.getElementById('question').textContent = todayQs[qIndex];
   });
 
   document.getElementById('saveBtn').addEventListener('click', function () {
@@ -386,12 +471,12 @@
     var msg = document.getElementById('msg');
     if (!text) { msg.textContent = 'ひとことでも書いてみてください。'; return; }
     var data = load();
-    data[todayKey] = { q: Q[todayTheme][qIndex], text: text };
+    data[todayKey] = { q: todayQs[qIndex], text: text };
     if (!store(data)) { msg.textContent = '保存できませんでした。ブラウザの設定（プライベートモードなど）をご確認ください。'; return; }
     var n = countInCycle(cycleStart(today), data);
     msg.textContent = '月にしるしが灯りました 🌙　このひと月で ' + n + ' 日目です。';
     document.getElementById('saveBtn').textContent = '書き足して、しまう';
-    renderCal();
+    renderCal(); renderTrip();
   });
 
   // ---------- 月のこよみ ----------
@@ -469,6 +554,7 @@
   document.getElementById('legendLit').innerHTML = moonSVG(SYN / 2, true);
   document.getElementById('legendDim').innerHTML = moonSVG(SYN / 2, false);
   renderHeader();
+  renderTrip();
   renderToday();
   renderCal();
 })();
