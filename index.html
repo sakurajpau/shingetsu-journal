@@ -100,6 +100,29 @@
   #tripCard h2 { font-size: 17px; }
   #tripCard .lead { margin-bottom: 8px; }
 
+  /* 月を灯したときの光 */
+  .glow-stage { position: relative; height: 0; overflow: visible; }
+  .glow {
+    position: absolute; left: 50%; top: -70px; width: 120px; height: 120px; margin-left: -60px;
+    pointer-events: none; display: none;
+  }
+  .glow.play { display: block; }
+  .btn.main { transition: color .4s; }
+  .btn.main.lighting { color: transparent; }
+  .glow .halo {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle, rgba(241,217,168,.95) 0%, rgba(241,217,168,.45) 35%, rgba(241,217,168,0) 70%);
+    animation: halo 1.8s ease-out forwards;
+  }
+  .glow svg { position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; animation: moonIn 1.8s ease-out forwards; }
+  @keyframes halo { 0% { transform: scale(.2); opacity: 0; } 25% { opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+  @keyframes moonIn { 0% { transform: scale(.6); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 75% { opacity: 1; } 100% { transform: scale(1.05); opacity: 0; } }
+  .day.just-lit svg { animation: dayGlow 2.2s ease-out 1; border-radius: 50%; }
+  @keyframes dayGlow { 0% { filter: drop-shadow(0 0 0 rgba(241,217,168,0)); } 40% { filter: drop-shadow(0 0 10px rgba(241,217,168,.95)); } 100% { filter: drop-shadow(0 0 0 rgba(241,217,168,0)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .glow .halo, .glow svg, .day.just-lit svg { animation-duration: .01s; }
+  }
+
   .msg { text-align: center; color: var(--gold); min-height: 1.9em; margin: 10px 0 0; font-size: 15px; }
 
   /* こよみ */
@@ -170,6 +193,7 @@
       </div>
       <textarea id="answer" placeholder="思いつくまま書いてください。ひとことでも大丈夫です。"></textarea>
       <button class="btn main" type="button" id="saveBtn">月にしるしを灯す</button>
+      <div class="glow-stage"><div class="glow" id="glow" aria-hidden="true"><div class="halo"></div><svg viewBox="0 0 40 40" id="glowMoon"></svg></div></div>
       <p class="msg" id="msg" aria-live="polite"></p>
     </div>
 
@@ -194,6 +218,12 @@
     <div class="card detail" id="detail">
       <p class="empty">月をさわると、その日に書いたことが読めます。</p>
     </div>
+    <div class="card">
+      <h2>📥 記録をダウンロード</h2>
+      <p class="lead">これまで書いたことを、ぜんぶ1つのファイル（文字だけのファイル）にして保存できます。スマホを変えるときや、大切に残しておきたいときに。</p>
+      <button class="btn" type="button" id="downloadBtn">記録をダウンロードする</button>
+      <p class="msg" id="dlMsg" aria-live="polite" style="text-align:left"></p>
+    </div>
   </section>
 
   <!-- 使い方 -->
@@ -211,6 +241,7 @@
           欠けていくころ：手放したいこと</li>
         <li>満月のころには、新月に書いたことを読み返せます。</li>
         <li>12月9日（新月）〜1月31日は「月の旅」の54日間。毎日ちがう問いかけが届きます。</li>
+        <li>書いたものは「月のこよみ」のいちばん下から、ファイルにしてダウンロードできます。</li>
       </ol>
       <p>毎日でなくても大丈夫。思い出したときに、ひとことでも。正解も失敗もありません。</p>
     </div>
@@ -220,7 +251,7 @@
     </div>
     <div class="card">
       <h2>書いたものについて</h2>
-      <p class="note">書いた内容は、このスマホのブラウザの中だけに保存されます。インターネットには送られません。ブラウザの履歴やデータを消すと、書いたものも消えますのでご注意ください。</p>
+      <p class="note">書いた内容は、このスマホのブラウザの中だけに保存されます。インターネットには送られません。ブラウザの履歴やデータを消すと、書いたものも消えますのでご注意ください。大切な記録は、ときどき「記録をダウンロード」で保存しておくと安心です。</p>
       <p class="note">月の形や新月・満月の日にちは、計算でだした目安です（前後1日ずれることがあります）。</p>
     </div>
   </section>
@@ -476,7 +507,48 @@
     var n = countInCycle(cycleStart(today), data);
     msg.textContent = '月にしるしが灯りました 🌙　このひと月で ' + n + ' 日目です。';
     document.getElementById('saveBtn').textContent = '書き足して、しまう';
+    playGlow();
     renderCal(); renderTrip();
+    var t = document.querySelector('.day[data-k="' + todayKey + '"]');
+    if (t) t.classList.add('just-lit');
+  });
+
+  function playGlow() {
+    var g = document.getElementById('glow');
+    document.getElementById('glowMoon').innerHTML = moonSVG(todayAge, true);
+    var btn = document.getElementById('saveBtn');
+    var b = btn.getBoundingClientRect(), s = g.parentNode.getBoundingClientRect();
+    g.style.top = (b.top + b.height / 2 - s.top - 60) + 'px'; // ボタンのまん中で光る
+    btn.classList.add('lighting');
+    g.classList.remove('play'); void g.offsetWidth; g.classList.add('play');
+    clearTimeout(playGlow.t);
+    playGlow.t = setTimeout(function () { g.classList.remove('play'); btn.classList.remove('lighting'); }, 1900);
+  }
+
+  // ---------- ダウンロード ----------
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    var data = load();
+    var keys = Object.keys(data).sort();
+    var msg = document.getElementById('dlMsg');
+    if (!keys.length) { msg.textContent = 'まだ記録がありません。'; return; }
+    var lines = ['新月ジャーナリング帖　わたしの記録', '保存した日：' + fmt(dayOnly(Date.now())), '書いた日：' + keys.length + '日', ''];
+    keys.forEach(function (k) {
+      var d = fromKey(k);
+      lines.push('━━━━━━━━━━');
+      lines.push(d.getFullYear() + '年' + fmt(d) + '　' + phaseName(ageOfDay(d)));
+      lines.push('問いかけ：' + data[k].q);
+      lines.push('');
+      lines.push(data[k].text);
+      lines.push('');
+    });
+    var blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    var t = new Date();
+    a.href = URL.createObjectURL(blob);
+    a.download = '新月ジャーナリング帖_記録_' + t.getFullYear() + String(t.getMonth() + 1).padStart(2, '0') + String(t.getDate()).padStart(2, '0') + '.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    msg.textContent = keys.length + '日分の記録をダウンロードしました。';
   });
 
   // ---------- 月のこよみ ----------
